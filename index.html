@@ -152,8 +152,8 @@ const MINE=[
 {cat:'hum',name:'ASIAN 300 Love & Death in Japanese Culture, U. Michigan',grade:'P',end:'2019-12',st:'done'},
 {cat:'soc',name:'SOC 100 Intro to Sociology, U. Michigan',grade:'A+',end:'2020-04',st:'done'},
 {cat:'psyel',name:'PSYCH 240 Intro to Cognitive Psych, U. Michigan',grade:'P',end:'2020-04',st:'done'},
-{cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'',end:'2022-04',st:'done'},
-{cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'',end:'2022-04',st:'done'},
+{cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'A',end:'2022-04',st:'done'},
+{cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'B+',end:'2022-04',st:'done'},
 {cat:'chem',name:'General Chemistry I + lab, BMCC',grade:'',end:'2027-05',st:'planned'},
 {cat:'life',name:'Developmental Psychology, BMCC',grade:'',end:'2027-05',st:'planned'},
 {cat:'micro',name:'Microbiology + lab',grade:'',end:'2027-08',st:'planned'},
@@ -207,6 +207,7 @@ let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.courses))S={...S,...s}}catch(e){}
 if(!S.v2){S.cview='term';S.v2=1}
 if(!S.v3){S.courses=MINE.filter(c=>c.st==='done').map(c=>({...c})).concat(S.courses.filter(c=>c.st==='planned'));S.v3=1}
+if(!S.v4){S.courses.forEach(c=>{if(!c.grade&&/^PHIL 340/.test(c.name))c.grade='A';if(!c.grade&&/^PSYCH 389/.test(c.name))c.grade='B+'});S.v4=1}
 const save=()=>{try{const{edit,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
