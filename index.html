@@ -121,7 +121,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <label class="sh">Check against <select id="shade"></select></label>
 </div>
 <div id="cbody"></div>
-<div class="btns"><button class="btn" id="add">Add a course</button><button class="btn alt" id="reset">Reset to my transcript</button></div>
+<div class="btns"><button class="btn" id="add">Add a course</button><button class="btn alt" id="reset">Restore original list</button></div>
 </section>
 </main>
 
@@ -134,17 +134,26 @@ const ST={met:['Met','var(--met)','var(--onmet)'],planned:['Planned','var(--plan
 const RANK={met:5,confirm:4,planned:3,expires:2,missing:1};
 
 const MINE=[
-{cat:'ap1',name:'A&P I, Muskegon CC',grade:'A',end:'2018-04',st:'done'},
-{cat:'ap2',name:'A&P II, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
-{cat:'stats',name:'Prob & Statistics, Muskegon CC',grade:'A-',end:'2018-12',st:'done'},
-{cat:'chem',name:'Chem Fundamentals + lab, Muskegon CC',grade:'A-',end:'2019-04',st:'done',fund:1},
-{cat:'psych',name:'General Psych, Muskegon CC',grade:'A',end:'2017-04',st:'done'},
-{cat:'psyel',name:'Abnormal Psych, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
-{cat:'comp',name:'English Comp I & II, Muskegon CC',grade:'A',end:'2017-04',st:'done'},
-{cat:'soc',name:'Sociology, U. Michigan',grade:'A+',end:'2020-04',st:'done'},
-{cat:'hum',name:'Philosophy, history, Spanish, U. Michigan',grade:'A',end:'2022-05',st:'done'},
-{cat:'engel',name:'English 125, U. Michigan',grade:'',end:'2019-12',st:'done'},
-{cat:'eth',name:'Philosophy courses, U. Michigan',grade:'',end:'2022-05',st:'done'},
+{cat:'comp',name:'ENG 101 English Composition, Muskegon CC',grade:'A',end:'2016-12',st:'done'},
+{cat:'engel',name:'ENG 102 English Composition II, Muskegon CC',grade:'A',end:'2017-05',st:'done'},
+{cat:'psych',name:'PSYC 201 General Psychology, Muskegon CC',grade:'A',end:'2017-05',st:'done'},
+{cat:'hum',name:'HUM 195 Intro to Humanities, Muskegon CC',grade:'A',end:'2017-12',st:'done'},
+{cat:'ap1',name:'BIOL 105 Anatomy & Physiology I + lab, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
+{cat:'hum',name:'PHIL 101 Basic Concepts of Philosophy, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
+{cat:'hum',name:'HIST 202 U.S. from Reconstruction to Present, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
+{cat:'ap2',name:'BIOL 106 Anatomy & Physiology II + lab, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
+{cat:'psyel',name:'PSYC 203 Abnormal Psychology, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
+{cat:'stats',name:'MATH 115 Probability & Statistics, Muskegon CC',grade:'A-',end:'2018-12',st:'done'},
+{cat:'chem',name:'CHEM 100 Chemistry Fundamentals + lab, Muskegon CC',grade:'A-',end:'2019-05',st:'done',fund:1},
+{cat:'psyel',name:'PSYC 209 Psych Disorders of Childhood, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
+{cat:'hum',name:'SPAN 101 Basic Spanish, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
+{cat:'hum',name:'ART 104 Drawing I, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
+{cat:'hum',name:'AMCULT 240 Intro to Women\'s & Gender Studies, U. Michigan',grade:'P',end:'2019-12',st:'done'},
+{cat:'hum',name:'ASIAN 300 Love & Death in Japanese Culture, U. Michigan',grade:'P',end:'2019-12',st:'done'},
+{cat:'soc',name:'SOC 100 Intro to Sociology, U. Michigan',grade:'A+',end:'2020-04',st:'done'},
+{cat:'psyel',name:'PSYCH 240 Intro to Cognitive Psych, U. Michigan',grade:'P',end:'2020-04',st:'done'},
+{cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'',end:'2022-04',st:'done'},
+{cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'',end:'2022-04',st:'done'},
 {cat:'chem',name:'General Chemistry I + lab, BMCC',grade:'',end:'2027-05',st:'planned'},
 {cat:'life',name:'Developmental Psychology, BMCC',grade:'',end:'2027-05',st:'planned'},
 {cat:'micro',name:'Microbiology + lab',grade:'',end:'2027-08',st:'planned'},
@@ -158,7 +167,7 @@ const R=(cat,o={})=>({cat,...o});
 const P=[
 {id:'downstate',name:'SUNY Downstate',sub:'BS, 15 months · Public · ~$16–19K · TEAS (80% Math & Reading) · 3.0 GPA',limit:7,scope:'sci',fund:'no',
 starts:[['2028-08','Fall 2028','2028-08','Apply Dec 2027–Jan 2028 · TEAS by ~Jan 15'],['2029-08','Fall 2029','2029-08','Apply Dec 2028–Jan 2029']],
-reqs:[R('ap1',{lab:1}),R('ap2',{lab:1}),R('chem'),R('micro'),R('life'),R('stats'),R('math'),R('comp'),R('engel',{confirm:'Ask which Michigan class counts'}),R('soc',{confirm:'Needs 6 credits: check your 2020 class'}),R('psyel'),R('hum')],
+reqs:[R('ap1',{lab:1}),R('ap2',{lab:1}),R('chem'),R('micro'),R('life'),R('stats'),R('math'),R('comp'),R('engel',{confirm:'Ask which Michigan class counts'}),R('soc',{confirm:'SOC 100 is 4 credits; Downstate wants 6. Ask if Women\'s & Gender Studies counts'}),R('psyel'),R('hum')],
 note:'Sciences only expire (7 years). Wet labs only, no virtual labs. Non-science courses can be online or CLEP. Ask whether you can apply with A&P II in progress.'},
 {id:'pace',name:'Pace (Accelerated BS)',sub:'BS, 11 months · Private · ~$51–73K · No entrance exam',limit:10,scope:'all',min:'B-',gscope:'all',
 starts:[['2028-01','Jan 2028 (Westchester)','2027-09','Apply by Sept 15, 2027 · all prereqs done first'],['2028-08','Fall 2028 (NYC)','2028-02','Apply by Feb 1, 2028 · all prereqs done first'],['2029-01','Jan 2029 (Westchester)','2028-09','Apply by Sept 15, 2028 · all prereqs done first'],['2029-08','Fall 2029 (NYC)','2029-02','Apply by Feb 1, 2029 · all prereqs done first']],
@@ -174,7 +183,7 @@ reqs:[R('chem'),R('orgo'),R('ap1'),R('ap2'),R('micro'),R('stats'),R('comp'),R('p
 note:'No time limit stated, so older classes show as Confirm. Repeated courses don\'t replace your first grade.'},
 {id:'sinai',name:'Mount Sinai Phillips',sub:'BSN, 15 months full-time or 27 part-time · Private · $63,940 · 3.25 GPA',limit:5,scope:'sci',
 starts:[['2028-08','Fall 2028','2028-06','Apply by ~Jun 1, 2028'],['2029-01','Spring 2029','2028-12','Deadline: check site']],
-reqs:[R('chem'),R('ap1'),R('ap2'),R('micro'),R('nutr'),R('life'),R('stats'),R('eth',{confirm:'Ask if your philosophy classes count as Ethics'})],
+reqs:[R('chem'),R('ap1'),R('ap2'),R('micro'),R('nutr'),R('life'),R('stats'),R('eth')],
 note:'Sciences within 5 years (6–8 case by case). Has a part-time option.'},
 {id:'lehman',name:'Lehman (CUNY Accelerated)',sub:'BS, 15 months · Public · CUNY tuition · HESI A2',limit:7,scope:'sci',
 starts:[['2028-06','June 2028','2028-01','Apply by Mar 15, 2028 · prereqs done by winter session'],['2029-06','June 2029','2029-01','Apply by Mar 15, 2029']],
@@ -197,6 +206,7 @@ const KEY='absn-nyc-v1';
 let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:{},cview:'term',shade:'downstate'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.courses))S={...S,...s}}catch(e){}
 if(!S.v2){S.cview='term';S.v2=1}
+if(!S.v3){S.courses=MINE.filter(c=>c.st==='done').map(c=>({...c})).concat(S.courses.filter(c=>c.st==='planned'));S.v3=1}
 const save=()=>{try{const{edit,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -328,7 +338,7 @@ cb.addEventListener('click',e=>{const t=e.target.closest('[data-ed],[data-dot],[
 cb.addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ed');if(!f||!box)return;const c=S.courses[+box.dataset.i];c[f]=e.target.value;if(f==='cat'||f==='name')delete c.fund;save();drawCourses()});
 document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});S.edit=S.courses.length-1;if(S.cview==='timeline')S.cview='term';save();drawCourses();const n=document.getElementById('it'+S.edit);n?.scrollIntoView({block:'center'});n?.querySelector('input')?.focus()};
 let armed=false;
-document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset to my transcript'},3000);return}S.courses=MINE.map(c=>({...c}));S.edit=null;armed=false;e.target.textContent='Reset to my transcript';save();drawCourses()};
+document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to restore';setTimeout(()=>{armed=false;e.target.textContent='Restore original list'},3000);return}S.courses=MINE.map(c=>({...c}));S.edit=null;armed=false;e.target.textContent='Restore original list';save();drawCourses()};
 show(S.view==='courses'?'courses':'programs');
 }
 </script>
