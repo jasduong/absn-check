@@ -114,7 +114,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <h2>My courses</h2>
 <p>Tap a class to edit it. Changes save in this browser.</p>
 <div class="ctl">
-<div class="seg" id="cv"><button data-v="timeline">Timeline</button><button data-v="term">By term</button><button data-v="req">By requirement</button></div>
+<div class="seg" id="cv"><button data-v="term">By term</button><button data-v="timeline">Timeline</button><button data-v="req">By requirement</button></div>
 <label class="sh">Too old for <select id="shade"></select></label>
 </div>
 <div id="cbody"></div>
@@ -192,8 +192,9 @@ reqs:[R('bio'),R('ap1'),R('ap2'),R('chem'),R('micro'),R('life'),R('stats',{confi
 note:'5-year limit is likely, not confirmed. Labs must be in person.'}];
 
 const KEY='absn-nyc-v1';
-let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:{},cview:'timeline',shade:'downstate'};
+let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:{},cview:'term',shade:'downstate'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.courses))S={...S,...s}}catch(e){}
+if(!S.v2){S.cview='term';S.v2=1}
 const save=()=>{try{const{edit,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -275,7 +276,7 @@ function editor(c,i){
 }
 const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}</span></span>${ch2(cs(c,k))}</button>${S.edit===i?editor(c,i):''}</div>`;
 function drawCourses(){
-  const k=cut(),v=S.cview||'timeline';
+  const k=cut(),v=S.cview||'term';
   document.getElementById('shade').innerHTML=P.filter(p=>p.limit).map(p=>{const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return`<option value="${p.id}"${p.id===k.p.id?' selected':''}>${esc(p.name.replace(/ \(.*\)/,''))} · ${p.limit} yrs · ${esc(st[1])}</option>`}).join('');
   document.querySelectorAll('#cv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   const L=S.courses.map((c,i)=>({c,i}));
@@ -293,7 +294,7 @@ function drawCourses(){
     const g={};L.forEach(x=>{(g[x.c.end.slice(0,4)+(x.c.end.slice(5)<=5?'a':x.c.end.slice(5)<=8?'b':'c')]??=[]).push(x)});
     h=Object.keys(g).sort().reverse().map(key=>{const xs=g[key];const pl=xs.every(x=>x.c.st==='planned');return`<div class="gh"><b>${esc(tl(xs[0].c.end))}</b><span>${pl?'planned':'done'}</span></div>`+xs.map(({c,i})=>item(c,i,k,CATS[c.cat]+(c.grade?' · '+c.grade:''))).join('')}).join('');
   }else{
-    h=cats.map(cat=>{const xs=L.filter(x=>x.c.cat===cat).sort((p,q)=>ym(p.c.end)-ym(q.c.end));const ok=xs.some(x=>cs(x.c,k)[0]!=='Too old');return`<div class="gh"><b>${esc(CATS[cat])}</b><span>${ok?'':'needs a retake for '+esc(k.p.name.replace(/ \(.*\)/,''))}</span></div>`+xs.map(({c,i})=>item(c,i,k,tl(c.end)+(c.grade?' · '+c.grade:''))).join('')}).join('');
+    h=cats.map(cat=>{const xs=L.filter(x=>x.c.cat===cat).sort((p,q)=>ym(p.c.end)-ym(q.c.end));const ok=xs.some(x=>cs(x.c,k)[0]!=='Too old');const who=P.filter(p=>p.reqs.some(r=>r.cat===cat)).map(p=>({downstate:'Downstate',pace:'Pace',liu:'LIU',hunter:'Hunter',sinai:'Mount Sinai',lehman:'Lehman',nyu:'NYU',columbia:'Columbia',yeshiva:'Yeshiva'}[p.id]));return`<div class="gh" style="display:block"><b>${esc(CATS[cat])}</b><span style="display:block;margin-top:2px">${ok?'':'needs a retake for '+esc(k.p.name.replace(/ \(.*\)/,''))+' · '}${who.length?'Needed by '+esc(who.join(', ')):'Not required by these schools'}</span></div>`+xs.map(({c,i})=>item(c,i,k,tl(c.end)+(c.grade?' · '+c.grade:''))).join('')}).join('');
   }
   document.getElementById('cbody').innerHTML=h;
 }
@@ -323,7 +324,7 @@ cb.addEventListener('click',e=>{const t=e.target.closest('[data-ed],[data-dot],[
   if(t.dataset.del!=null){S.courses.splice(+t.dataset.del,1);S.edit=null;save();drawCourses();return}
   if(t.dataset.close){S.edit=null;drawCourses()}});
 cb.addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ed');if(!f||!box)return;const c=S.courses[+box.dataset.i];c[f]=e.target.value;if(f==='cat'||f==='name')delete c.fund;save();drawCourses()});
-document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});S.edit=S.courses.length-1;if((S.cview||'timeline')==='timeline')S.cview='term';save();drawCourses();const n=document.getElementById('it'+S.edit);n?.scrollIntoView({block:'center'});n?.querySelector('input')?.focus()};
+document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});S.edit=S.courses.length-1;if(S.cview==='timeline')S.cview='term';save();drawCourses();const n=document.getElementById('it'+S.edit);n?.scrollIntoView({block:'center'});n?.querySelector('input')?.focus()};
 let armed=false;
 document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset to my transcript'},3000);return}S.courses=MINE.map(c=>({...c}));S.edit=null;armed=false;e.target.textContent='Reset to my transcript';save();drawCourses()};
 show(S.view==='courses'?'courses':'programs');
