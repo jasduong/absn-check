@@ -30,9 +30,10 @@ header p{margin:6px 0 0;opacity:.88;max-width:62ch}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
 .tab{background:transparent;border:1.5px solid rgba(243,237,230,.55);color:#f3ede6;border-radius:999px;padding:5px 13px;min-height:34px;font-size:14px}
 .tab[aria-selected=true]{background:#f3ede6;color:#4e0815;border-color:#f3ede6;font-weight:600}
-.tog{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px;min-height:34px}
-.tog input{width:16px;height:16px;accent-color:#e0b4b5}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);padding:14px 0 4px}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 0 4px}
+.tog{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:14px;min-height:34px;color:var(--ink)}
+.tog input{width:16px;height:16px;accent-color:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
 </style>
 <header><div class="wrap">
@@ -41,7 +42,6 @@ header p{margin:6px 0 0;opacity:.88;max-width:62ch}
 <div class="bar" role="tablist">
 <button class="tab" id="t-programs" role="tab" aria-selected="true">Programs</button>
 <button class="tab" id="t-courses" role="tab" aria-selected="false">My courses</button>
-<label class="tog"><input type="checkbox" id="planned" checked> Count planned classes</label>
 </div>
 </div></header>
 
@@ -70,7 +70,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 @media(max-width:600px){table{font-size:14px}.stack2 thead{display:none}.stack2 tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack2 td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack2 td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack2 td:empty{display:none}}
 </style>
 <main class="wrap">
-<div class="legend" id="legend"></div>
+<div class="pbar" id="pbar"><div class="legend" id="legend"></div><label class="tog"><input type="checkbox" id="planned" checked> Count planned classes</label></div>
 <section id="programs"></section>
 
 <style>
@@ -81,7 +81,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .seg{display:inline-flex;background:var(--zone);border-radius:999px;padding:3px}
 .seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;min-height:30px;font-size:13px}
 .seg button[aria-pressed=true]{background:var(--brand);color:#f3ede6}
-.sh{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.sh{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center;white-space:nowrap}
 .sh select{min-height:30px;border:1px solid var(--line);border-radius:7px;padding:2px 8px;background:var(--card)}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute);margin:16px 0 6px}
 .gh b{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:19px;color:var(--blue)}
@@ -90,6 +90,9 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .it>button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:transparent;border:0;padding:8px 12px;min-height:40px}
 .it b{font-weight:500}
 .sm{color:var(--mute);font-size:13px}
+.tg{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--blue);color:var(--blue);border-radius:5px;padding:0 5px;margin-left:8px;vertical-align:1px}
+.tg.no{border-color:var(--line);color:var(--mute);font-weight:500}
+.dim{opacity:.4}
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:2px 12px 12px}
 .ed label{font-size:12px;color:var(--mute);display:grid;gap:3px}
 .ed input,.ed select{width:100%;min-height:32px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--bg)}
@@ -115,7 +118,7 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <p>Tap a class to edit it. Changes save in this browser.</p>
 <div class="ctl">
 <div class="seg" id="cv"><button data-v="term">By term</button><button data-v="timeline">Timeline</button><button data-v="req">By requirement</button></div>
-<label class="sh">Too old for <select id="shade"></select></label>
+<label class="sh">Check against <select id="shade"></select></label>
 </div>
 <div id="cbody"></div>
 <div class="btns"><button class="btn" id="add">Add a course</button><button class="btn alt" id="reset">Reset to my transcript</button></div>
@@ -259,7 +262,7 @@ function drawPrograms(){
   </article>`).join('');
 }
 const tl=e=>{const[y,m]=e.split('-').map(Number);return(m<=5?'Spring ':m<=8?'Summer ':'Fall ')+y};
-function cut(){const p=P.find(x=>x.id===S.shade)||P[0];const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return{p,st,lim:ym(st[0])-p.limit*12}}
+function cut(){const p=P.find(x=>x.id===S.shade)||P[0];const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return{p,st,lim:p.limit?ym(st[0])-p.limit*12:-1e9}}
 const old=(c,k)=>c.st==='done'&&(k.p.scope==='all'||SCI.has(c.cat))&&ym(c.end)<k.lim;
 const cs=(c,k)=>c.st==='planned'?['Planned','var(--plan)','#2a0f12']:old(c,k)?['Too old','var(--conf)','#4e0815']:['Done','var(--met)','var(--onmet)'];
 const ch2=a=>`<span class="chip" style="background:${a[1]};color:${a[2]}">${a[0]}</span>`;
@@ -274,10 +277,10 @@ function editor(c,i){
   <label>Status<select data-f="st"><option value="done"${c.st==='done'?' selected':''}>Done</option><option value="planned"${c.st==='planned'?' selected':''}>Planned</option></select></label>
   <div class="acts"><button class="del2" data-del="${i}">Remove</button><button class="btn alt" data-close="1">Done</button></div></div>`;
 }
-const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}</span></span>${ch2(cs(c,k))}</button>${S.edit===i?editor(c,i):''}</div>`;
+const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}</span>${k.p.reqs.some(r=>r.cat===c.cat)?'<span class="tg">Required</span>':'<span class="tg no">Not required</span>'}</span>${ch2(cs(c,k))}</button>${S.edit===i?editor(c,i):''}</div>`;
 function drawCourses(){
   const k=cut(),v=S.cview||'term';
-  document.getElementById('shade').innerHTML=P.filter(p=>p.limit).map(p=>{const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return`<option value="${p.id}"${p.id===k.p.id?' selected':''}>${esc(p.name.replace(/ \(.*\)/,''))} · ${p.limit} yrs · ${esc(st[1])}</option>`}).join('');
+  document.getElementById('shade').innerHTML=P.map(p=>{const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return`<option value="${p.id}"${p.id===k.p.id?' selected':''}>${esc(p.name.replace(/ \(.*\)/,''))} · ${p.limit?p.limit+' yr limit':'no limit'} · ${esc(st[1])}</option>`}).join('');
   document.querySelectorAll('#cv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   const L=S.courses.map((c,i)=>({c,i}));
   const cats=Object.keys(CATS).filter(cat=>L.some(x=>x.c.cat===cat));
@@ -287,9 +290,9 @@ function drawCourses(){
     const y0=Math.floor(Math.min(...ends)/12),y1=Math.ceil((Math.max(...ends)+1)/12);
     const a=y0*12,b=y1*12,X=t=>Math.max(5,Math.min(95,100*(t-a)/(b-a)));
     const zw=Math.max(0,Math.min(100,100*(k.lim-a)/(b-a)));
-    h='<div class="tl">'+cats.map(cat=>`<div class="nm">${esc(CATS[cat].replace(/ \(lab\)/,''))}</div><div class="tr"><div class="zone" style="width:${zw}%"></div><div class="now" style="left:${100*(NOW-a)/(b-a)}%"></div>${L.filter(x=>x.c.cat===cat).map(({c,i})=>{const s=cs(c,k);const[y,m]=c.end.split('-');return`<button class="dt" data-dot="${i}" style="left:clamp(30px,${X(ym(c.end))}%,calc(100% - 30px));background:${s[1]};color:${s[2]}" title="${esc(c.name)}">${m<=5?'Sp':m<=8?'Su':'F'}${y.slice(2)}${c.grade?' '+esc(c.grade):''}</button>`}).join('')}</div>`).join('')+'</div>';
+    h='<div class="tl">'+cats.map(cat=>{const dm=k.p.reqs.some(r=>r.cat===cat)?'':' dim';return`<div class="nm${dm}">${esc(CATS[cat].replace(/ \(lab\)/,''))}</div><div class="tr${dm}"><div class="zone" style="width:${zw}%"></div><div class="now" style="left:${100*(NOW-a)/(b-a)}%"></div>${L.filter(x=>x.c.cat===cat).map(({c,i})=>{const s=cs(c,k);const[y,m]=c.end.split('-');return`<button class="dt" data-dot="${i}" style="left:clamp(30px,${X(ym(c.end))}%,calc(100% - 30px));background:${s[1]};color:${s[2]}" title="${esc(c.name)}">${m<=5?'Sp':m<=8?'Su':'F'}${y.slice(2)}${c.grade?' '+esc(c.grade):''}</button>`}).join('')}</div>`}).join('')+'</div>';
     const step=(y1-y0)>8?2:1;let ax='';for(let y=y0;y<=y1;y+=step)ax+=`<span style="left:${100*(y*12-a)/(b-a)}%">${y}</span>`;
-    h+=`<div class="ax">${ax}</div><div class="key"><span><i class="dot" style="background:var(--conf)"></i>Shaded: too old for ${esc(k.p.name.replace(/ \(.*\)/,''))}, ${esc(k.st[1])} start</span><span><i class="dot" style="background:var(--blue)"></i>Line: today</span><span>Tap a class to edit it</span></div>`;
+    h+=`<div class="ax">${ax}</div><div class="key"><span><i class="dot" style="background:var(--conf)"></i>${k.p.limit?'Shaded: too old for '+esc(k.p.name.replace(/ \(.*\)/,''))+', '+esc(k.st[1])+' start':'No time limit at '+esc(k.p.name.replace(/ \(.*\)/,''))}</span><span>Faded rows: not required there</span><span><i class="dot" style="background:var(--blue)"></i>Line: today</span><span>Tap a class to edit it</span></div>`;
   }else if(v==='term'){
     const g={};L.forEach(x=>{(g[x.c.end.slice(0,4)+(x.c.end.slice(5)<=5?'a':x.c.end.slice(5)<=8?'b':'c')]??=[]).push(x)});
     h=Object.keys(g).sort().reverse().map(key=>{const xs=g[key];const pl=xs.every(x=>x.c.st==='planned');return`<div class="gh"><b>${esc(tl(xs[0].c.end))}</b><span>${pl?'planned':'done'}</span></div>`+xs.map(({c,i})=>item(c,i,k,CATS[c.cat]+(c.grade?' · '+c.grade:''))).join('')}).join('');
@@ -301,7 +304,7 @@ function drawCourses(){
 function show(v){
   S.view=v;save();
   document.getElementById('programs').parentElement.querySelector('#programs').style.display=v==='programs'?'block':'none';
-  document.getElementById('legend').style.display=v==='programs'?'flex':'none';
+  document.getElementById('pbar').style.display=v==='programs'?'flex':'none';
   document.getElementById('courses').style.display=v==='courses'?'block':'none';
   document.getElementById('t-programs').setAttribute('aria-selected',v==='programs');
   document.getElementById('t-courses').setAttribute('aria-selected',v==='courses');
