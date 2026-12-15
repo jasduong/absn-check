@@ -159,8 +159,8 @@ const MINE=[
 {cat:'psyel',name:'PSYCH 240 Intro to Cognitive Psych, U. Michigan',grade:'P',end:'2020-04',cr:4,st:'done'},
 {cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'A',end:'2022-04',cr:4,st:'done'},
 {cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'B+',end:'2022-04',cr:3,st:'done'},
-{cat:'chem',name:'General Chemistry I + lab, BMCC',grade:'',end:'2027-05',cr:4,st:'planned'},
-{cat:'life',name:'Developmental Psychology, BMCC',grade:'',end:'2027-05',cr:3,st:'planned'},
+{cat:'chem',name:'General Chemistry I + lab, BMCC (registered)',grade:'',end:'2027-05',cr:4,st:'planned'},
+{cat:'life',name:'Developmental Psychology, BMCC (winter, registered)',grade:'',end:'2027-01',cr:3,st:'planned'},
 {cat:'micro',name:'Microbiology + lab',grade:'',end:'2027-08',cr:4,st:'planned'},
 {cat:'ap1',name:'A&P I + lab',grade:'',end:'2027-12',cr:4,st:'planned'},
 {cat:'math',name:'College Math (Finite or Pre-calc)',grade:'',end:'2027-12',cr:3,st:'planned'},
@@ -214,6 +214,7 @@ if(!S.v2){S.cview='term';S.v2=1}
 if(!S.v3){S.courses=MINE.filter(c=>c.st==='done').map(c=>({...c})).concat(S.courses.filter(c=>c.st==='planned'));S.v3=1}
 if(!S.v4){S.courses.forEach(c=>{if(!c.grade&&/^PHIL 340/.test(c.name))c.grade='A';if(!c.grade&&/^PSYCH 389/.test(c.name))c.grade='B+'});S.v4=1}
 if(!S.v5){const D={ap1:4,ap2:4,chem:4,orgo:4,bio:4,micro:4,gen:3,nutr:3,stats:3,math:3,comp:3,engel:3,psych:3,life:3,psyel:3,soc:3,hum:3,eth:3};S.courses.forEach(c=>{if(c.cr==null){const m=MINE.find(x=>x.name===c.name);c.cr=m?m.cr:D[c.cat]}});S.v5=1}
+if(!S.v6){S.courses.forEach(c=>{if(c.name==='Developmental Psychology, BMCC'){c.name='Developmental Psychology, BMCC (winter, registered)';c.end='2027-01'}if(c.name==='General Chemistry I + lab, BMCC')c.name='General Chemistry I + lab, BMCC (registered)'});S.v6=1}
 const save=()=>{try{const{edit,tip,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
