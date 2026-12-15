@@ -93,6 +93,9 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .tg{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--blue);color:var(--blue);border-radius:5px;padding:0 5px;margin-left:8px;vertical-align:1px}
 .tg.no{border-color:var(--line);color:var(--mute);font-weight:500}
 .dim{opacity:.4}
+.tg{cursor:pointer}
+.tip{margin:0 12px 10px;padding:8px 10px;border-radius:8px;background:var(--zone);font-size:13px;line-height:1.45}
+.tip b{font-weight:600}
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:2px 12px 12px}
 .ed label{font-size:12px;color:var(--mute);display:grid;gap:3px}
 .ed input,.ed select{width:100%;min-height:32px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--bg)}
@@ -134,40 +137,40 @@ const ST={met:['Met','var(--met)','var(--onmet)'],planned:['Planned','var(--plan
 const RANK={met:5,confirm:4,planned:3,expires:2,missing:1};
 
 const MINE=[
-{cat:'comp',name:'ENG 101 English Composition, Muskegon CC',grade:'A',end:'2016-12',st:'done'},
-{cat:'engel',name:'ENG 102 English Composition II, Muskegon CC',grade:'A',end:'2017-05',st:'done'},
-{cat:'psych',name:'PSYC 201 General Psychology, Muskegon CC',grade:'A',end:'2017-05',st:'done'},
-{cat:'hum',name:'HUM 195 Intro to Humanities, Muskegon CC',grade:'A',end:'2017-12',st:'done'},
-{cat:'ap1',name:'BIOL 105 Anatomy & Physiology I + lab, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
-{cat:'hum',name:'PHIL 101 Basic Concepts of Philosophy, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
-{cat:'hum',name:'HIST 202 U.S. from Reconstruction to Present, Muskegon CC',grade:'A',end:'2018-05',st:'done'},
-{cat:'ap2',name:'BIOL 106 Anatomy & Physiology II + lab, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
-{cat:'psyel',name:'PSYC 203 Abnormal Psychology, Muskegon CC',grade:'A',end:'2018-12',st:'done'},
-{cat:'stats',name:'MATH 115 Probability & Statistics, Muskegon CC',grade:'A-',end:'2018-12',st:'done'},
-{cat:'chem',name:'CHEM 100 Chemistry Fundamentals + lab, Muskegon CC',grade:'A-',end:'2019-05',st:'done',fund:1},
-{cat:'psyel',name:'PSYC 209 Psych Disorders of Childhood, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
-{cat:'hum',name:'SPAN 101 Basic Spanish, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
-{cat:'hum',name:'ART 104 Drawing I, Muskegon CC',grade:'A',end:'2019-05',st:'done'},
-{cat:'hum',name:'AMCULT 240 Intro to Women\'s & Gender Studies, U. Michigan',grade:'P',end:'2019-12',st:'done'},
-{cat:'hum',name:'ASIAN 300 Love & Death in Japanese Culture, U. Michigan',grade:'P',end:'2019-12',st:'done'},
-{cat:'soc',name:'SOC 100 Intro to Sociology, U. Michigan',grade:'A+',end:'2020-04',st:'done'},
-{cat:'psyel',name:'PSYCH 240 Intro to Cognitive Psych, U. Michigan',grade:'P',end:'2020-04',st:'done'},
-{cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'A',end:'2022-04',st:'done'},
-{cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'B+',end:'2022-04',st:'done'},
-{cat:'chem',name:'General Chemistry I + lab, BMCC',grade:'',end:'2027-05',st:'planned'},
-{cat:'life',name:'Developmental Psychology, BMCC',grade:'',end:'2027-05',st:'planned'},
-{cat:'micro',name:'Microbiology + lab',grade:'',end:'2027-08',st:'planned'},
-{cat:'ap1',name:'A&P I + lab',grade:'',end:'2027-12',st:'planned'},
-{cat:'math',name:'College Math (Finite or Pre-calc)',grade:'',end:'2027-12',st:'planned'},
-{cat:'ap2',name:'A&P II + lab',grade:'',end:'2028-05',st:'planned'},
-{cat:'nutr',name:'Nutrition',grade:'',end:'2028-05',st:'planned'},
-{cat:'psych',name:'Intro Psychology (if Pace needs it)',grade:'',end:'2028-08',st:'planned'}];
+{cat:'comp',name:'ENG 101 English Composition, Muskegon CC',grade:'A',end:'2016-12',cr:3,st:'done'},
+{cat:'engel',name:'ENG 102 English Composition II, Muskegon CC',grade:'A',end:'2017-05',cr:3,st:'done'},
+{cat:'psych',name:'PSYC 201 General Psychology, Muskegon CC',grade:'A',end:'2017-05',cr:4,st:'done'},
+{cat:'hum',name:'HUM 195 Intro to Humanities, Muskegon CC',grade:'A',end:'2017-12',cr:3,st:'done'},
+{cat:'ap1',name:'BIOL 105 Anatomy & Physiology I + lab, Muskegon CC',grade:'A',end:'2018-05',cr:4,st:'done'},
+{cat:'hum',name:'PHIL 101 Basic Concepts of Philosophy, Muskegon CC',grade:'A',end:'2018-05',cr:3,st:'done'},
+{cat:'hum',name:'HIST 202 U.S. from Reconstruction to Present, Muskegon CC',grade:'A',end:'2018-05',cr:3,st:'done'},
+{cat:'ap2',name:'BIOL 106 Anatomy & Physiology II + lab, Muskegon CC',grade:'A',end:'2018-12',cr:4,st:'done'},
+{cat:'psyel',name:'PSYC 203 Abnormal Psychology, Muskegon CC',grade:'A',end:'2018-12',cr:4,st:'done'},
+{cat:'stats',name:'MATH 115 Probability & Statistics, Muskegon CC',grade:'A-',end:'2018-12',cr:3,st:'done'},
+{cat:'chem',name:'CHEM 100 Chemistry Fundamentals + lab, Muskegon CC',grade:'A-',end:'2019-05',cr:5,st:'done',fund:1},
+{cat:'psyel',name:'PSYC 209 Psych Disorders of Childhood, Muskegon CC',grade:'A',end:'2019-05',cr:3,st:'done'},
+{cat:'hum',name:'SPAN 101 Basic Spanish, Muskegon CC',grade:'A',end:'2019-05',cr:4,st:'done'},
+{cat:'hum',name:'ART 104 Drawing I, Muskegon CC',grade:'A',end:'2019-05',cr:3,st:'done'},
+{cat:'hum',name:'AMCULT 240 Intro to Women\'s & Gender Studies, U. Michigan',grade:'P',end:'2019-12',cr:4,st:'done'},
+{cat:'hum',name:'ASIAN 300 Love & Death in Japanese Culture, U. Michigan',grade:'P',end:'2019-12',cr:3,st:'done'},
+{cat:'soc',name:'SOC 100 Intro to Sociology, U. Michigan',grade:'A+',end:'2020-04',cr:4,st:'done'},
+{cat:'psyel',name:'PSYCH 240 Intro to Cognitive Psych, U. Michigan',grade:'P',end:'2020-04',cr:4,st:'done'},
+{cat:'hum',name:'PHIL 340 Mind & Machine, U. Michigan',grade:'A',end:'2022-04',cr:4,st:'done'},
+{cat:'psyel',name:'PSYCH 389 Psychology and Law, U. Michigan',grade:'B+',end:'2022-04',cr:3,st:'done'},
+{cat:'chem',name:'General Chemistry I + lab, BMCC',grade:'',end:'2027-05',cr:4,st:'planned'},
+{cat:'life',name:'Developmental Psychology, BMCC',grade:'',end:'2027-05',cr:3,st:'planned'},
+{cat:'micro',name:'Microbiology + lab',grade:'',end:'2027-08',cr:4,st:'planned'},
+{cat:'ap1',name:'A&P I + lab',grade:'',end:'2027-12',cr:4,st:'planned'},
+{cat:'math',name:'College Math (Finite or Pre-calc)',grade:'',end:'2027-12',cr:3,st:'planned'},
+{cat:'ap2',name:'A&P II + lab',grade:'',end:'2028-05',cr:4,st:'planned'},
+{cat:'nutr',name:'Nutrition',grade:'',end:'2028-05',cr:3,st:'planned'},
+{cat:'psych',name:'Intro Psychology (if Pace needs it)',grade:'',end:'2028-08',cr:3,st:'planned'}];
 
 const R=(cat,o={})=>({cat,...o});
 const P=[
 {id:'downstate',name:'SUNY Downstate',sub:'BS, 15 months · Public · ~$16–19K · TEAS (80% Math & Reading) · 3.0 GPA',limit:7,scope:'sci',fund:'no',
 starts:[['2028-08','Fall 2028','2028-08','Apply Dec 2027–Jan 2028 · TEAS by ~Jan 15'],['2029-08','Fall 2029','2029-08','Apply Dec 2028–Jan 2029']],
-reqs:[R('ap1',{lab:1}),R('ap2',{lab:1}),R('chem'),R('micro'),R('life'),R('stats'),R('math'),R('comp'),R('engel',{confirm:'Ask which Michigan class counts'}),R('soc',{confirm:'SOC 100 is 4 credits; Downstate wants 6. Ask if Women\'s & Gender Studies counts'}),R('psyel'),R('hum')],
+reqs:[R('ap1',{lab:1,cr:4}),R('ap2',{lab:1,cr:4}),R('chem'),R('micro'),R('life'),R('stats'),R('math'),R('comp'),R('engel',{confirm:'Ask if ENG 102 counts as your English elective'}),R('soc',{cr:6,confirm:'SOC 100 is 4 credits; Downstate wants 6. Ask if Women\'s & Gender Studies counts'}),R('psyel'),R('hum',{cr:12})],
 note:'Sciences only expire (7 years). Wet labs only, no virtual labs. Non-science courses can be online or CLEP. Ask whether you can apply with A&P II in progress.'},
 {id:'pace',name:'Pace (Accelerated BS)',sub:'BS, 11 months · Private · ~$51–73K · No entrance exam',limit:10,scope:'all',min:'B-',gscope:'all',
 starts:[['2028-01','Jan 2028 (Westchester)','2027-09','Apply by Sept 15, 2027 · all prereqs done first'],['2028-08','Fall 2028 (NYC)','2028-02','Apply by Feb 1, 2028 · all prereqs done first'],['2029-01','Jan 2029 (Westchester)','2028-09','Apply by Sept 15, 2028 · all prereqs done first'],['2029-08','Fall 2029 (NYC)','2029-02','Apply by Feb 1, 2029 · all prereqs done first']],
@@ -208,7 +211,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.courses)
 if(!S.v2){S.cview='term';S.v2=1}
 if(!S.v3){S.courses=MINE.filter(c=>c.st==='done').map(c=>({...c})).concat(S.courses.filter(c=>c.st==='planned'));S.v3=1}
 if(!S.v4){S.courses.forEach(c=>{if(!c.grade&&/^PHIL 340/.test(c.name))c.grade='A';if(!c.grade&&/^PSYCH 389/.test(c.name))c.grade='B+'});S.v4=1}
-const save=()=>{try{const{edit,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+if(!S.v5){const D={ap1:4,ap2:4,chem:4,orgo:4,bio:4,micro:4,gen:3,nutr:3,stats:3,math:3,comp:3,engel:3,psych:3,life:3,psyel:3,soc:3,hum:3,eth:3};S.courses.forEach(c=>{if(c.cr==null){const m=MINE.find(x=>x.name===c.name);c.cr=m?m.cr:D[c.cat]}});S.v5=1}
+const save=()=>{try{const{edit,tip,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ym=s=>{const[y,m]=s.split('-').map(Number);return y*12+(m-1)};
@@ -276,6 +280,14 @@ function cut(){const p=P.find(x=>x.id===S.shade)||P[0];const st=p.starts.find(x=
 const old=(c,k)=>c.st==='done'&&(k.p.scope==='all'||SCI.has(c.cat))&&ym(c.end)<k.lim;
 const cs=(c,k)=>c.st==='planned'?['Planned','var(--plan)','#2a0f12']:old(c,k)?['Too old','var(--conf)','#4e0815']:['Done','var(--met)','var(--onmet)'];
 const ch2=a=>`<span class="chip" style="background:${a[1]};color:${a[2]}">${a[0]}</span>`;
+function tip(c,k){
+  const pn=k.p.name.replace(/ \(.*\)/,''),r=k.p.reqs.find(x=>x.cat===c.cat),nm=CATS[c.cat];
+  if(!r){const who=P.filter(p=>p.reqs.some(x=>x.cat===c.cat)).map(p=>p.name.replace(/ \(.*\)/,''));return`<div class="tip">${esc(pn)} doesn't require ${esc(nm)}.${who.length?' Needed by '+esc(who.join(', '))+'.':''}</div>`}
+  let d=0,p=0,n=0;S.courses.forEach(x=>{if(x.cat!==c.cat)return;if(x.st==='planned')p+=+x.cr||0;else if(!old(x,k)){d+=+x.cr||0;n++}});
+  const have=`You have ${d} credit${d===1?'':'s'} done${p?' and '+p+' planned':''}.`;
+  const need=r.cr?`<b>${r.cr} credits</b> needed. ${have} ${d+p>=r.cr?'That covers it.':'<b>'+(r.cr-d-p)+' more</b> to go.'}`:`No credit minimum listed. ${have}`;
+  return`<div class="tip"><b>${esc(nm)}</b> at ${esc(pn)}: ${need}${r.confirm?'<br>'+esc(r.confirm)+'.':''}</div>`;
+}
 function editor(c,i){
   const opts=Object.keys(CATS).map(k=>`<option value="${k}"${k===c.cat?' selected':''}>${esc(CATS[k])}</option>`).join('');
   const g=['',...Object.keys(GP)].map(k=>`<option value="${k}"${k===c.grade?' selected':''}>${k||'—'}</option>`).join('');
@@ -283,11 +295,12 @@ function editor(c,i){
   <label>Course<input data-f="name" value="${esc(c.name)}"></label>
   <label>Counts as<select data-f="cat">${opts}</select></label>
   <label>Grade<select data-f="grade">${g}</select></label>
+  <label>Credits<input type="number" min="0" step="0.5" data-f="cr" value="${esc(c.cr??'')}"></label>
   <label>Ended<input type="month" data-f="end" value="${esc(c.end)}"></label>
   <label>Status<select data-f="st"><option value="done"${c.st==='done'?' selected':''}>Done</option><option value="planned"${c.st==='planned'?' selected':''}>Planned</option></select></label>
   <div class="acts"><button class="del2" data-del="${i}">Remove</button><button class="btn alt" data-close="1">Done</button></div></div>`;
 }
-const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}</span>${k.p.reqs.some(r=>r.cat===c.cat)?'<span class="tg">Required</span>':'<span class="tg no">Not required</span>'}</span>${ch2(cs(c,k))}</button>${S.edit===i?editor(c,i):''}</div>`;
+const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}${c.cr?' · '+c.cr+' cr':''}</span>${k.p.reqs.some(r=>r.cat===c.cat)?`<span class="tg" data-tip="${i}">Required</span>`:`<span class="tg no" data-tip="${i}">Not required</span>`}</span>${ch2(cs(c,k))}</button>${S.tip===i?tip(c,k):''}${S.edit===i?editor(c,i):''}</div>`;
 function drawCourses(){
   const k=cut(),v=S.cview||'term';
   document.getElementById('shade').innerHTML=P.map(p=>{const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return`<option value="${p.id}"${p.id===k.p.id?' selected':''}>${esc(p.name.replace(/ \(.*\)/,''))} · ${p.limit?p.limit+' yr limit':'no limit'} · ${esc(st[1])}</option>`}).join('');
@@ -331,12 +344,13 @@ if(!S.shade)S.shade='downstate';
 document.getElementById('cv').addEventListener('click',e=>{const v=e.target.dataset.v;if(v){S.cview=v;S.edit=null;save();drawCourses()}});
 document.getElementById('shade').onchange=e=>{S.shade=e.target.value;save();drawCourses()};
 const cb=document.getElementById('cbody');
-cb.addEventListener('click',e=>{const t=e.target.closest('[data-ed],[data-dot],[data-del],[data-close]');if(!t)return;
+cb.addEventListener('click',e=>{const tp=e.target.closest('[data-tip]');if(tp){e.stopPropagation();const i=+tp.dataset.tip;S.tip=S.tip===i?null:i;drawCourses();return}
+  const t=e.target.closest('[data-ed],[data-dot],[data-del],[data-close]');if(!t)return;
   if(t.dataset.ed!=null){const i=+t.dataset.ed;S.edit=S.edit===i?null:i;drawCourses();return}
   if(t.dataset.dot!=null){S.cview='req';S.edit=+t.dataset.dot;save();drawCourses();document.getElementById('it'+S.edit)?.scrollIntoView({block:'center'});return}
   if(t.dataset.del!=null){S.courses.splice(+t.dataset.del,1);S.edit=null;save();drawCourses();return}
   if(t.dataset.close){S.edit=null;drawCourses()}});
-cb.addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ed');if(!f||!box)return;const c=S.courses[+box.dataset.i];c[f]=e.target.value;if(f==='cat'||f==='name')delete c.fund;save();drawCourses()});
+cb.addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ed');if(!f||!box)return;const c=S.courses[+box.dataset.i];c[f]=f==='cr'?(e.target.value===''?null:+e.target.value):e.target.value;if(f==='cat'||f==='name')delete c.fund;save();drawCourses()});
 document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});S.edit=S.courses.length-1;if(S.cview==='timeline')S.cview='term';save();drawCourses();const n=document.getElementById('it'+S.edit);n?.scrollIntoView({block:'center'});n?.querySelector('input')?.focus()};
 let armed=false;
 document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to restore';setTimeout(()=>{armed=false;e.target.textContent='Restore original list'},3000);return}S.courses=MINE.map(c=>({...c}));S.edit=null;armed=false;e.target.textContent='Restore original list';save();drawCourses()};
