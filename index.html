@@ -15,6 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:"Gilda Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
 button,select,input{font:inherit;font-size:14px;color:inherit}
 button{cursor:pointer}
+select{appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23806a60' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 11px center!important}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .scroll{overflow-x:auto}
@@ -75,19 +76,48 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 <style>
 #courses{display:none;padding:18px 0 40px}
 #courses h2{font-size:24px;margin-bottom:6px}
-#courses p{color:var(--mute);margin:0 0 12px;font-size:15px}
-.ct input,.ct select{width:100%;min-height:32px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--card)}
-.ct td{padding:6px 4px}
-.del{border:0;background:transparent;color:var(--miss);min-height:32px;padding:0 6px;font-weight:600;font-size:13px}
+#courses>p{color:var(--mute);margin:0 0 12px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.seg{display:inline-flex;background:var(--zone);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;min-height:30px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--brand);color:#f3ede6}
+.sh{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.sh select{min-height:30px;border:1px solid var(--line);border-radius:7px;padding:2px 8px;background:var(--card)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute);margin:16px 0 6px}
+.gh b{font-family:"Gilda Display",Georgia,serif;font-weight:400;font-size:19px;color:var(--blue)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.it.open{border-color:var(--blue)}
+.it>button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:transparent;border:0;padding:8px 12px;min-height:40px}
+.it b{font-weight:500}
+.sm{color:var(--mute);font-size:13px}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:2px 12px 12px}
+.ed label{font-size:12px;color:var(--mute);display:grid;gap:3px}
+.ed input,.ed select{width:100%;min-height:32px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;background:var(--bg)}
+.acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.tl{display:grid;grid-template-columns:96px minmax(0,1fr);margin-top:14px}
+.nm{font-size:13px;font-weight:500;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);color:var(--blue);line-height:1.25}
+.tr{position:relative;border-bottom:1px solid var(--line);min-height:38px;overflow:hidden}
+.tr::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.zone{position:absolute;top:0;bottom:0;left:0;background:var(--conf);opacity:.4}
+.now{position:absolute;top:0;bottom:0;border-left:1.5px solid var(--blue);opacity:.6}
+.dt{position:absolute;top:50%;transform:translate(-50%,-50%);border:0;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;white-space:nowrap;min-height:22px}
+.ax{position:relative;height:20px;margin-left:96px;font-size:11px;color:var(--mute)}
+.ax span{position:absolute;top:3px;transform:translateX(-50%)}
+.key{font-size:13px;color:var(--mute);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{border:0;border-radius:7px;padding:6px 14px;min-height:34px;background:var(--brand);color:#f3ede6;font-weight:600}
 .btn.alt{background:var(--zone);color:var(--ink)}
+.del2{border:0;background:transparent;color:var(--miss);font-weight:600;min-height:32px;padding:0 8px}
 .src{font-size:13px;color:var(--mute);margin-top:22px}
 </style>
 <section id="courses">
 <h2>My courses</h2>
-<p>Edit a grade, the month a class ended, or whether it's done or planned. Changes save in this browser.</p>
-<div class="scroll"><table class="ct stack2"><thead><tr><th>Counts as</th><th>Course</th><th>Grade</th><th>Ended</th><th>Status</th><th></th></tr></thead><tbody id="ctb"></tbody></table></div>
+<p>Tap a class to edit it. Changes save in this browser.</p>
+<div class="ctl">
+<div class="seg" id="cv"><button data-v="timeline">Timeline</button><button data-v="term">By term</button><button data-v="req">By requirement</button></div>
+<label class="sh">Too old for <select id="shade"></select></label>
+</div>
+<div id="cbody"></div>
 <div class="btns"><button class="btn" id="add">Add a course</button><button class="btn alt" id="reset">Reset to my transcript</button></div>
 <p class="src">School rules come from each program's site as gathered in your ABSN spreadsheet (Dec 2026). Time limits are counted from the month a class ended to the program start. "Confirm" means the school doesn't say clearly, so email admissions.</p>
 </section>
@@ -162,9 +192,9 @@ reqs:[R('bio'),R('ap1'),R('ap2'),R('chem'),R('micro'),R('life'),R('stats',{confi
 note:'5-year limit is likely, not confirmed. Labs must be in person.'}];
 
 const KEY='absn-nyc-v1';
-let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:{}};
+let S={courses:MINE.map(c=>({...c})),picks:{},planned:true,view:'programs',open:{},cview:'timeline',shade:'downstate'};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.courses))S={...S,...s}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{const{edit,...o}=S;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ym=s=>{const[y,m]=s.split('-').map(Number);return y*12+(m-1)};
@@ -227,16 +257,45 @@ function drawPrograms(){
    </div>
   </article>`).join('');
 }
+const tl=e=>{const[y,m]=e.split('-').map(Number);return(m<=5?'Spring ':m<=8?'Summer ':'Fall ')+y};
+function cut(){const p=P.find(x=>x.id===S.shade)||P[0];const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return{p,st,lim:ym(st[0])-p.limit*12}}
+const old=(c,k)=>c.st==='done'&&(k.p.scope==='all'||SCI.has(c.cat))&&ym(c.end)<k.lim;
+const cs=(c,k)=>c.st==='planned'?['Planned','var(--plan)','#2a0f12']:old(c,k)?['Too old','var(--conf)','#4e0815']:['Done','var(--met)','var(--onmet)'];
+const ch2=a=>`<span class="chip" style="background:${a[1]};color:${a[2]}">${a[0]}</span>`;
+function editor(c,i){
+  const opts=Object.keys(CATS).map(k=>`<option value="${k}"${k===c.cat?' selected':''}>${esc(CATS[k])}</option>`).join('');
+  const g=['',...Object.keys(GP)].map(k=>`<option value="${k}"${k===c.grade?' selected':''}>${k||'—'}</option>`).join('');
+  return `<div class="ed" data-i="${i}">
+  <label>Course<input data-f="name" value="${esc(c.name)}"></label>
+  <label>Counts as<select data-f="cat">${opts}</select></label>
+  <label>Grade<select data-f="grade">${g}</select></label>
+  <label>Ended<input type="month" data-f="end" value="${esc(c.end)}"></label>
+  <label>Status<select data-f="st"><option value="done"${c.st==='done'?' selected':''}>Done</option><option value="planned"${c.st==='planned'?' selected':''}>Planned</option></select></label>
+  <div class="acts"><button class="del2" data-del="${i}">Remove</button><button class="btn alt" data-close="1">Done</button></div></div>`;
+}
+const item=(c,i,k,sub)=>`<div class="it${S.edit===i?' open':''}" id="it${i}"><button data-ed="${i}" aria-expanded="${S.edit===i}"><span><b>${esc(c.name)}</b><br><span class="sm">${esc(sub)}</span></span>${ch2(cs(c,k))}</button>${S.edit===i?editor(c,i):''}</div>`;
 function drawCourses(){
-  const opts=sel=>Object.keys(CATS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${esc(CATS[k])}</option>`).join('');
-  const gopts=g=>['',...Object.keys(GP)].map(k=>`<option value="${k}"${k===g?' selected':''}>${k||'—'}</option>`).join('');
-  document.getElementById('ctb').innerHTML=S.courses.map((c,i)=>`<tr data-i="${i}">
-   <td><select data-f="cat" aria-label="Counts as">${opts(c.cat)}</select></td>
-   <td><input data-f="name" value="${esc(c.name)}" aria-label="Course"></td>
-   <td><select data-f="grade" aria-label="Grade">${gopts(c.grade)}</select></td>
-   <td><input type="month" data-f="end" value="${esc(c.end)}" aria-label="Ended"></td>
-   <td><select data-f="st" aria-label="Status"><option value="done"${c.st==='done'?' selected':''}>Done</option><option value="planned"${c.st==='planned'?' selected':''}>Planned</option></select></td>
-   <td><button class="del" data-del="${i}" aria-label="Remove">Remove</button></td></tr>`).join('');
+  const k=cut(),v=S.cview||'timeline';
+  document.getElementById('shade').innerHTML=P.filter(p=>p.limit).map(p=>{const st=p.starts.find(x=>x[0]===S.picks[p.id])||p.starts[0];return`<option value="${p.id}"${p.id===k.p.id?' selected':''}>${esc(p.name.replace(/ \(.*\)/,''))} · ${p.limit} yrs · ${esc(st[1])}</option>`}).join('');
+  document.querySelectorAll('#cv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  const L=S.courses.map((c,i)=>({c,i}));
+  const cats=Object.keys(CATS).filter(cat=>L.some(x=>x.c.cat===cat));
+  let h='';
+  if(v==='timeline'){
+    const ends=L.map(x=>ym(x.c.end)).concat(NOW);
+    const y0=Math.floor(Math.min(...ends)/12),y1=Math.ceil((Math.max(...ends)+1)/12);
+    const a=y0*12,b=y1*12,X=t=>Math.max(5,Math.min(95,100*(t-a)/(b-a)));
+    const zw=Math.max(0,Math.min(100,100*(k.lim-a)/(b-a)));
+    h='<div class="tl">'+cats.map(cat=>`<div class="nm">${esc(CATS[cat].replace(/ \(lab\)/,''))}</div><div class="tr"><div class="zone" style="width:${zw}%"></div><div class="now" style="left:${100*(NOW-a)/(b-a)}%"></div>${L.filter(x=>x.c.cat===cat).map(({c,i})=>{const s=cs(c,k);const[y,m]=c.end.split('-');return`<button class="dt" data-dot="${i}" style="left:clamp(30px,${X(ym(c.end))}%,calc(100% - 30px));background:${s[1]};color:${s[2]}" title="${esc(c.name)}">${m<=5?'Sp':m<=8?'Su':'F'}${y.slice(2)}${c.grade?' '+esc(c.grade):''}</button>`}).join('')}</div>`).join('')+'</div>';
+    const step=(y1-y0)>8?2:1;let ax='';for(let y=y0;y<=y1;y+=step)ax+=`<span style="left:${100*(y*12-a)/(b-a)}%">${y}</span>`;
+    h+=`<div class="ax">${ax}</div><div class="key"><span><i class="dot" style="background:var(--conf)"></i>Shaded: too old for ${esc(k.p.name.replace(/ \(.*\)/,''))}, ${esc(k.st[1])} start</span><span><i class="dot" style="background:var(--blue)"></i>Line: today</span><span>Tap a class to edit it</span></div>`;
+  }else if(v==='term'){
+    const g={};L.forEach(x=>{(g[x.c.end.slice(0,4)+(x.c.end.slice(5)<=5?'a':x.c.end.slice(5)<=8?'b':'c')]??=[]).push(x)});
+    h=Object.keys(g).sort().reverse().map(key=>{const xs=g[key];const pl=xs.every(x=>x.c.st==='planned');return`<div class="gh"><b>${esc(tl(xs[0].c.end))}</b><span>${pl?'planned':'done'}</span></div>`+xs.map(({c,i})=>item(c,i,k,CATS[c.cat]+(c.grade?' · '+c.grade:''))).join('')}).join('');
+  }else{
+    h=cats.map(cat=>{const xs=L.filter(x=>x.c.cat===cat).sort((p,q)=>ym(p.c.end)-ym(q.c.end));const ok=xs.some(x=>cs(x.c,k)[0]!=='Too old');return`<div class="gh"><b>${esc(CATS[cat])}</b><span>${ok?'':'needs a retake for '+esc(k.p.name.replace(/ \(.*\)/,''))}</span></div>`+xs.map(({c,i})=>item(c,i,k,tl(c.end)+(c.grade?' · '+c.grade:''))).join('')}).join('');
+  }
+  document.getElementById('cbody').innerHTML=h;
 }
 function show(v){
   S.view=v;save();
@@ -254,12 +313,19 @@ const pl=document.getElementById('planned');pl.checked=S.planned;
 pl.onchange=()=>{S.planned=pl.checked;save();drawPrograms()};
 document.getElementById('programs').addEventListener('change',e=>{const id=e.target.dataset.pick;if(id){S.picks[id]=e.target.value;save();drawPrograms()}});
 document.getElementById('programs').addEventListener('click',e=>{const id=e.target.dataset.tog;if(id){S.open[id]=!S.open[id];save();drawPrograms()}});
-const ctb=document.getElementById('ctb');
-ctb.addEventListener('change',e=>{const tr=e.target.closest('tr'),f=e.target.dataset.f;if(!tr||!f)return;const c=S.courses[+tr.dataset.i];c[f]=e.target.value;if(f==='cat'||f==='name')delete c.fund;save()});
-ctb.addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){S.courses.splice(+i,1);save();drawCourses()}});
-document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});save();drawCourses();const ins=ctb.querySelectorAll('input[data-f=name]');ins[ins.length-1].focus()};
+if(!S.shade)S.shade='downstate';
+document.getElementById('cv').addEventListener('click',e=>{const v=e.target.dataset.v;if(v){S.cview=v;S.edit=null;save();drawCourses()}});
+document.getElementById('shade').onchange=e=>{S.shade=e.target.value;save();drawCourses()};
+const cb=document.getElementById('cbody');
+cb.addEventListener('click',e=>{const t=e.target.closest('[data-ed],[data-dot],[data-del],[data-close]');if(!t)return;
+  if(t.dataset.ed!=null){const i=+t.dataset.ed;S.edit=S.edit===i?null:i;drawCourses();return}
+  if(t.dataset.dot!=null){S.cview='req';S.edit=+t.dataset.dot;save();drawCourses();document.getElementById('it'+S.edit)?.scrollIntoView({block:'center'});return}
+  if(t.dataset.del!=null){S.courses.splice(+t.dataset.del,1);S.edit=null;save();drawCourses();return}
+  if(t.dataset.close){S.edit=null;drawCourses()}});
+cb.addEventListener('change',e=>{const f=e.target.dataset.f,box=e.target.closest('.ed');if(!f||!box)return;const c=S.courses[+box.dataset.i];c[f]=e.target.value;if(f==='cat'||f==='name')delete c.fund;save();drawCourses()});
+document.getElementById('add').onclick=()=>{const d=new Date();S.courses.push({cat:'ap1',name:'New course',grade:'',end:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),st:'planned'});S.edit=S.courses.length-1;if((S.cview||'timeline')==='timeline')S.cview='term';save();drawCourses();const n=document.getElementById('it'+S.edit);n?.scrollIntoView({block:'center'});n?.querySelector('input')?.focus()};
 let armed=false;
-document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset to my transcript'},3000);return}S.courses=MINE.map(c=>({...c}));armed=false;e.target.textContent='Reset to my transcript';save();drawCourses()};
+document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset to my transcript'},3000);return}S.courses=MINE.map(c=>({...c}));S.edit=null;armed=false;e.target.textContent='Reset to my transcript';save();drawCourses()};
 show(S.view==='courses'?'courses':'programs');
 }
 </script>
